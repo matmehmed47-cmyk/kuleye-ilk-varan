@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>Kuleye İlk Varan</title><meta name="robots" content="noindex">
+<html lang="tr"><head><meta charset="utf-8"><title>Kuleye İlk Varan</title><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;overflow:hidden;background:#0a0f18;color:#fffdf5;font:600 16px/1.35 "Trebuchet MS","Segoe UI",system-ui,sans-serif;touch-action:none;overscroll-behavior:none}
+html{color-scheme:only light}html,body{margin:0;height:100%;overflow:hidden;background:#0a0f18;color:#fffdf5;font:600 16px/1.35 "Trebuchet MS","Segoe UI",system-ui,sans-serif;touch-action:none;overscroll-behavior:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;font-weight:700;color:#24331f;background:#ffd66b;border:0;border-radius:12px;min-height:48px;padding:0 20px;box-shadow:0 3px 0 #b98a1e;cursor:pointer}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #b98a1e}button:focus-visible{outline:3px solid #fff}
@@ -14,7 +14,7 @@ button.ikinci{background:#fffdf5;box-shadow:0 3px 0 #a9b39b}
 #sure{font-size:26px;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.65)}
 #cik{pointer-events:auto;min-height:44px;background:rgba(12,17,26,.66);color:#fffdf5;box-shadow:none}
 #joy{position:fixed;left:calc(22px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(12,17,26,.3);border:2px solid rgba(255,253,245,.55);pointer-events:none}
-#top{position:absolute;left:34px;top:34px;width:52px;height:52px;border-radius:50%;background:rgba(255,253,245,.88)}
+#top{position:absolute;left:34px;top:34px;width:52px;height:52px;border-radius:50%;background:radial-gradient(rgba(255,253,245,.9),rgba(255,253,245,.86))}
 #ipucu{position:fixed;left:50%;bottom:calc(168px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:86vw;text-align:center;background:rgba(12,17,26,.76);border-radius:10px;padding:8px 14px;transition:opacity .6s;pointer-events:none}
 #say{position:fixed;inset:0;display:grid;place-items:center;font-size:min(34vw,190px);font-weight:700;color:#ffd66b;text-shadow:0 5px 0 #8a5f10,0 0 30px rgba(0,0,0,.4);pointer-events:none}
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));pointer-events:none;text-align:center}
@@ -45,7 +45,7 @@ input{user-select:text;-webkit-user-select:text}
 @media(prefers-reduced-motion:reduce){#kalan.az{animation:none}}
 #baglanti{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);background:#b3261a;border-radius:9px;padding:5px 12px;font-size:15px}
 #yuk{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0a0f18;color:#e8e4d6;font-size:19px;padding:24px}
-#hrt{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));min-height:56px;min-width:118px;background:#d9c08a;color:#3a2814;box-shadow:0 3px 0 #7d6233}#hrt:disabled{background:rgba(12,17,26,.66);color:#c9c4b4;box-shadow:none}
+#hrt{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));min-height:56px;min-width:118px;background:#7a4a17;color:#fff3d6;box-shadow:0 3px 0 #4a2b0a}#hrt:disabled{background:rgba(12,17,26,.66);color:#c9c4b4;box-shadow:none}
 #kagit{position:fixed;left:50%;top:46%;width:min(96vw,64vh);transform:translate(-50%,-50%);pointer-events:none;animation:kagit .32s ease-out;filter:drop-shadow(0 14px 26px #000)}#kagit canvas{display:block;width:100%;height:auto}#kagit i{position:absolute;left:14%;right:14%;bottom:5.5%;height:5px;border-radius:3px;background:rgba(70,42,16,.25);overflow:hidden}#kagit i::after{content:'';display:block;height:100%;background:#8f2b17;transform-origin:left;animation:erir 5s linear forwards}
 body:has(#kagit:not([hidden])) #duyuru{top:calc(60px + env(safe-area-inset-top))}body:has(#kagit:not([hidden])) #duyuru b{font-size:24px}body:has(#kagit:not([hidden])) #duyuru span{margin-top:2px;font-size:16px}
 @keyframes kagit{0%{opacity:0;transform:translate(-50%,10%) rotate(-7deg) scale(.7,.5)}100%{opacity:1;transform:translate(-50%,-50%)}}@keyframes erir{100%{transform:scaleX(0)}}
@@ -70,7 +70,8 @@ var y=document.getElementById('yuk'),kok=location.href.replace(/[?#].*$/,'').rep
 function bizim(u){return !!u&&/\.js(\?|$)/.test(u)&&(u.indexOf(kok)===0||u.indexOf('cdn.jsdelivr.net/npm/three')>0)}
 function yaz(m){if(!y.hidden)y.textContent=m}
 window.addEventListener('error',function(e){if(y.hidden)return;var t=e.target,m=e.message||'';if(t&&t.tagName==='SCRIPT'){if(bizim(t.src))yaz(NET);return}if(/module specifier/.test(m)||bizim(e.filename))yaz(/WebGL|module specifier|SyntaxError/.test(m)?CHR:NET+' ('+m+')')},true);
-window.addEventListener('unhandledrejection',function(){setTimeout(function(){yaz(NET)},12000)});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason,b=r&&(r instanceof Event||String(r.stack||'').indexOf(kok)>=0);if(b)setTimeout(function(){yaz(NET)},12000)});
 setTimeout(function(){if(y.textContent.indexOf('hazırlanıyor')>0)yaz('İnternet yavaş, labirent hâlâ yükleniyor. Biraz daha bekle.')},25000);
 })()</script>
-<script type="module" src="oyun.js"></script></body></html>
+<script id="surum">/* telefonda eski sayfa kaldıysa yenisine geçer */fetch('surum.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&+t>1798020025&&document.getElementById('hud').hidden&&performance.now()<15000&&location.search.indexOf('s='+t)<0)location.replace(location.pathname+'?s='+t+location.hash)}).catch(function(){})</script>
+<script type="module" src="oyun.js?v=1798020025"></script></body></html>

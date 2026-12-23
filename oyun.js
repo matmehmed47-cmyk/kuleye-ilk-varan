@@ -1,5 +1,5 @@
-import * as THREE from 'three'; import './sis.js'; import * as SES from './ses.js'; import { korkuKur } from './korku.js'; const { nota, adim } = SES;
-import { HAVUZ } from './havuz.js'; import { labirentKur } from './labirent.js'; import { KISILER, kuklaYap } from './kukla.js'; import { dunyaYap, isikYap, dokular, RENK, KULE, TEPE, D as DOKU } from './dunya.js'; import { Oda } from './oda.js'; import { patlaKur } from './patla.js';
+import * as THREE from 'three'; import './sis.js?v=1798020025'; import * as SES from './ses.js?v=1798020025'; import { korkuKur } from './korku.js?v=1798020025'; const { nota, adim } = SES;
+import { HAVUZ } from './havuz.js?v=1798020025'; import { labirentKur } from './labirent.js?v=1798020025'; import { KISILER, kuklaYap } from './kukla.js?v=1798020025'; import { dunyaYap, isikYap, dokular, RENK, KULE, TEPE, D as DOKU } from './dunya.js?v=1798020025'; import { Oda } from './oda.js?v=1798020025'; import { patlaKur } from './patla.js?v=1798020025';
 const $ = (k) => document.getElementById(k), Q = new URLSearchParams(location.search), HIZ = 3.1, YC = 0.35;
 const R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: devicePixelRatio < 2, powerPreference: 'high-performance' });
 let kalite = Math.min(devicePixelRatio, 1.6); R.setPixelRatio(kalite); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
