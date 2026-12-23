@@ -1,6 +1,6 @@
 // Gece sisi: yere yakın dalgalanan sis + yukarı doğru seyrelen pus. Bütün malzemelerin sis parçası burada değişir (ek katman çizilmez).
 // THREE.Fog.near zamanı, far yoğunluğu taşır.
-import * as THREE from 'three'; import { GOK } from './gok.js?v=1798025605';
+import * as THREE from 'three'; import { GOK } from './gok.js?v=1798027381';
 const e0 = 30 / 57.3, gl = Math.hypot(GOK.gunes[0], GOK.gunes[2]); export const AY = new THREE.Vector3(GOK.gunes[0] / gl * Math.cos(e0), Math.sin(e0), GOK.gunes[2] / gl * Math.cos(e0));
 const C = THREE.ShaderChunk, a3 = AY.toArray().map(v => v.toFixed(4)).join();
 C.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vSisW;\n#endif';
