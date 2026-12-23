@@ -104,7 +104,7 @@ export function kuklaYap(o, sira = 0) { sd = 1000 + sira * 77;
   function oynat(dt, hiz, poz) { t += dt; const w = Math.min(1, hiz / 1.2), k = Math.min(1, hiz / 3.2), A = w * (0.36 + 0.26 * k), h = Math.min(1, dt * 10); faz += dt * (2.2 + hiz * 2.55) * w; const s = Math.sin(faz), c = Math.cos(faz);
     [s, -s].forEach((q, i) => { const e = i ? -c : c, bk = w * 0.12 + A * 1.55 * Math.max(0, e); bacak[i].rotation.x = -A * q - 0.08 * w; bacak[i].position.z = 0.09 * Math.sin(bacak[i].rotation.x); diz[i].rotation.x = bk; ayak[i].rotation.x = w * (0.32 * Math.max(0, -q) * (e > 0 ? 1 : 0.4) - 0.18 * Math.max(0, q));
       let kx = A * 0.95 * q, kz = i ? 0.1 : -0.1, dx = -0.18 - 0.85 * k * w;
-      if (!i && poz !== 'sevin' && poz !== 'bekle') { kx = -0.42 + 0.05 * s * w; kz = -0.06; dx = -1.06 + 0.06 * c * w; }
+      if (!i && fenerG.visible && poz !== 'sevin' && poz !== 'bekle') { kx = -0.42 + 0.05 * s * w; kz = -0.06; dx = -1.06 + 0.06 * c * w; }
       if (poz === 'sevin') { kx = -0.12; kz = (i ? 1 : -1) * (2.6 + 0.22 * Math.sin(t * 9)); dx = -0.25; } else if (poz === 'salla' && i) { kx = -0.2; kz = 2.35 + 0.3 * Math.sin(t * 8); dx = -0.35; }
       kol[i].rotation.x = yum(kol[i].rotation.x, kx, h); kol[i].rotation.z = yum(kol[i].rotation.z, kz, h); dirsek[i].rotation.x = yum(dirsek[i].rotation.x, dx, h); });
     ub.rotation.x = 0.13 * k * w; ub.rotation.y = 0.1 * s * w; ub.rotation.z = 0.02 * s * w; ub.scale.y = 1 + 0.006 * Math.sin(t * 2.1) * (1 - w); bas.rotation.y = -0.08 * s * w + (1 - w) * 0.1 * Math.sin(t * 0.6 + sira); bas.rotation.x = -0.09 * k * w;
