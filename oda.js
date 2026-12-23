@@ -1,0 +1,61 @@
+// Odanın kuralları (ekran bilmez). Sahip = odayı kuran; durumu o yönetir, kaybolursa sıradaki oyuncu devralır.
+// Durum: { sahip, rev, faz: 'lobi'|'geri'|'yaris', el, no, sev, bas, son, oyn: [{ id, kk, gir, sure, kal, cik }] }   zamanlar sahibin saatiyle ms
+// İlk kişi kuleye varınca son = o an + SURE; süre dolunca bitiremeyenler kuleye kalan yolu (kal, metre) bildirir.
+import { agKur, kimlik } from './ag.js';
+export const EN_COK = 5, SURE = 90000; const simdi = () => Date.now(), tam = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+// gelen durum bozuksa hiç alınmaz (yanlış tip döngüyü durdurabilir)
+const duzgun = (d) => !!d && typeof d.sahip === 'string' && tam(d.rev, 0, 1e9) && tam(d.el, 0, 1e9) && tam(d.no, 0, 1e6) && tam(d.sev, 0, 2) && Number.isFinite(d.bas) && (d.son == null || Number.isFinite(d.son)) && ['lobi', 'geri', 'yaris'].includes(d.faz) && (d.gecen == null || Array.isArray(d.gecen)) && Array.isArray(d.oyn) && d.oyn.length <= EN_COK && d.oyn.every(p => p && typeof p.id === 'string' && tam(p.kk, d.faz === 'lobi' ? -1 : 0, 4) && tam(p.gir, 0, 4) && (p.sure == null || Number.isFinite(p.sure)) && (p.kal == null || Number.isFinite(p.kal)));
+export class Oda {
+  constructor(o) { Object.assign(this, { ben: o.ben || kimlik(), olay: o.olay || (() => {}), aracilar: o.aracilar, yeniNo: o.yeniNo, sinir: o.sinir || SURE, d: null, ag: null, gor: new Map(), sag: 0, fark: 0, enRtt: 1e9, istek: -1, kuruyor: false, bitti: false, sonHal: 0 }); }
+  get sahipMi() { return !!this.d && this.d.sahip === this.ben; } get kendim() { return this.d && this.d.oyn.find(p => p.id === this.ben); } saat() { return simdi() + (this.sahipMi ? 0 : this.fark); }
+  acikMi(id) { return id === this.ben || simdi() - this.gordum(id) < 7000; }
+  gordum(id) { return Math.max(this.gor.get(id) || 0, this.sag); }   // sag: bu telefonun kesintisiz dinlediği sürenin başı; uyurken duymadıkları yok sayılmaz
+  async baglan(sifre) { this.sifre = sifre; this.ag = await agKur(sifre, this.ben, (m) => this.al(m), (n) => { this.olay('ag', n); if (n && this.d && !this.sahipMi) this.yolla({ t: 'gir' }); }, this.aracilar); if (this.bitti) { this.ag.kapat(); throw new Error('iptal'); } for (let i = 0; i < 120 && !this.ag.acik; i++) { await new Promise(r => setTimeout(r, 100)); if (this.bitti) throw new Error('iptal'); } if (!this.ag.acik) { this.kapat(); throw new Error('İnternete ulaşılamadı. Bağlantını kontrol et.'); } }
+  yolla(m, h) { return this.ag ? this.ag.yolla(m, h) : 0; }
+  // bu şifreyle açık oda var mı
+  async ara(ms = 2600) { this.cevap = null; const s = simdi(); let n = 0; while (simdi() - s < ms) { if (n++ % 6 === 0) this.yolla({ t: 'var' }); await new Promise(r => setTimeout(r, 100)); if (this.bitti) throw new Error('iptal'); if (this.cevap) break; } return this.cevap; }
+  async kur(sifre, sev) { await this.baglan(sifre); if (await this.ara()) { this.kapat(); throw new Error('Bu şifreyle açık bir oda var. Başka 4 rakam seç.'); } this.ilk(sev); }
+  ilk(sev) { this.d = { sahip: this.ben, rev: 1, faz: 'lobi', el: 0, no: this.yeniNo([]), sev, bas: 0, oyn: [{ id: this.ben, kk: -1, gir: 0, sure: null }], gecen: [] }; this.dongu(); this.yay(); }
+  async gir(sifre, donus, { bekle, haber, sev } = {}) { await this.baglan(sifre); let c = await this.ara(donus ? 14000 : 6000); if (!c && sev != null) { this.ilk(sev); return; } if (!c && bekle) { if (haber) haber(); c = await this.ara(bekle); } if (!c) { this.kapat(); throw new Error('Bu şifreyle açık oda bulunamadı.'); } this.kabul(c); this.dongu(); for (let i = 0; i < 50 && !this.kendim; i++) { if (i % 8 === 0) this.yolla({ t: 'gir' }); await new Promise(r => setTimeout(r, 100)); if (this.bitti) throw new Error('iptal'); if (this.red) break; } if (!this.kendim) { const r = this.red; this.kapat(); throw new Error(r || 'Odaya girilemedi, tekrar dene.'); } }
+  dongu() { this.zam = setInterval(() => this.tik(), 500); }
+  tik() { if (this.bitti || !this.d) return; const n = simdi(), d = this.d; if (n - (this.sonTik || 0) > 3000 || !this.ag.canli) this.sag = n; this.sonTik = n;
+    if (this.sahipMi) { let deg = false; if (d.faz === 'lobi') { const k = d.oyn.filter(p => p.id === this.ben || n - this.gordum(p.id) < 15000); if (k.length !== d.oyn.length) { d.oyn = k; deg = true; } } if (d.faz === 'geri' && n >= d.bas) { d.faz = 'yaris'; deg = true; } if (deg) this.yay(); else if (n - this.sonHal > 900) this.yay(true); }
+    else { if (n - (this.sonSaat || 0) > (this.enRtt > 400 ? 700 : 3000)) { this.sonSaat = n; this.yolla({ t: 'saat', a: n }); } if (!this.kendim && !this.red) this.yolla({ t: 'gir' });
+      if (n - this.gordum(d.sahip) > 9000) { const y = d.oyn.filter(p => p.id !== d.sahip && this.acikMi(p.id))[0]; if (y && y.id === this.ben) { const f = this.fark; d.bas -= f; if (d.son) d.son -= f; this.fark = 0; d.sahip = this.ben; d.rev += 100; this.olay('sahip'); this.yay(); } } }
+    if (n - (this.sonVar || 0) > 2000) { this.sonVar = n; this.yolla({ t: 'nabiz' }); } }
+  yay(ayni) { if (!this.sahipMi) return; if (!ayni) { this.d.rev++; this.olay('durum'); } this.sonHal = simdi(); this.yolla({ t: 'oda', d: this.d, z: simdi() }); }
+  kabul(d, z) { const e = this.d; if (e && (d.rev < e.rev || d.rev === e.rev && d.sahip > e.sahip)) return; const sahipti = this.sahipMi; if (e && e.sahip !== d.sahip) { this.enRtt = 1e9; this.sonSaat = 0; } if (z != null && this.enRtt > 1e8 && d.sahip !== this.ben) this.fark = z - simdi(); const yeni = !e || d.rev !== e.rev || d.sahip !== e.sahip; this.d = d; if (this.kendim || yeni && d.faz === 'lobi') this.red = null; if (sahipti && d.sahip !== this.ben) this.olay('durum'); else if (yeni) this.olay('durum'); }
+  al(m) { if (this.bitti) return; this.gor.set(m.k, simdi()); const d = this.d;
+    switch (m.t) {
+      case 'oda': if (!duzgun(m.d) || !Number.isFinite(m.z)) return; if (!d) { this.cevap = m.d; if (this.enRtt > 1e8) this.fark = m.z - simdi(); return; } if (m.d.sahip === m.k) this.kabul(m.d, m.z); break;
+      case 'var': if (this.sahipMi) this.yay(true); else if (d && d.sahip === m.k) this.yolla({ t: 'hatirla', h: m.k, d }); break;
+      case 'hatirla': if (!d && m.h === this.ben && duzgun(m.d) && m.d.sahip === this.ben) this.cevap = m.d; break;
+      case 'saat': if (this.sahipMi) this.yolla({ t: 'saatc', h: m.k, a: m.a, b: simdi() }); break;
+      case 'saatc': if (m.h === this.ben && d && m.k === d.sahip) { const n = simdi(), r = n - m.a; if (r >= 0 && r < this.enRtt + 30 && Number.isFinite(m.b)) { this.enRtt = Math.min(this.enRtt, r); this.fark = m.b - (m.a + n) / 2; } } break;
+      case 'gir': if (this.sahipMi) { if (d.oyn.some(p => p.id === m.k)) { this.yay(true); return; } if (d.oyn.length >= EN_COK) this.yolla({ t: 'red', h: m.k, y: 'Oda dolu, en çok 5 kişi oynanır.' }); else if (d.faz !== 'lobi') this.yolla({ t: 'red', h: m.k, y: 'Yarış başlamış. Bu el bitince tekrar dene.' }); else { d.oyn.push({ id: m.k, kk: -1, gir: 0, sure: null }); this.yay(); } } break;
+      case 'red': if (m.h === this.ben && !this.kendim) this.red = m.y; break;
+      case 'kukla': if (this.sahipMi) this.ver(m.k, m.i); break;
+      case 'bitti': if (this.sahipMi) this.bitir(m.k, m.sure, m.el); break;
+      case 'kal': if (this.sahipMi) this.kaldi(m.k, m.m, m.el); break;
+      case 'cik': if (this.sahipMi) this.at(m.k); else if (d && m.k === d.sahip) this.gor.set(m.k, simdi() - 8500); break;
+      case 'devir': if (d && m.k === d.sahip && m.y === this.ben && duzgun(m.d)) { const f = this.fark; this.d = m.d; this.d.bas -= f; if (this.d.son) this.d.son -= f; this.fark = 0; this.d.sahip = this.ben; this.d.rev = Math.max(d.rev, m.d.rev) + 100; this.olay('sahip'); this.yay(); } break;
+      case 'konum': if (d && m.el === d.el) this.olay('konum', m); break;
+      case 'tepki': case 'korkut': this.olay(m.t, m); break;
+      case 'izle': this.olay('izle', m); } }
+  ver(id, i) { const d = this.d, p = d.oyn.find(q => q.id === id); if (!p || d.faz !== 'lobi' || !tam(i, -1, 4)) return; if (i >= 0 && d.oyn.some(q => q.id !== id && q.kk === i)) { this.yay(true); return; } if (p.kk !== i) { p.kk = i; this.yay(); } }
+  kukla(i) { if (this.sahipMi) this.ver(this.ben, i); else this.yolla({ t: 'kukla', i }); }
+  seviye(s) { if (this.sahipMi && this.d.faz === 'lobi') { this.d.sev = s; this.yay(); } }
+  get baslar() { const d = this.d; return this.sahipMi && d.faz === 'lobi' && d.oyn.length > 1 && d.oyn.every(p => p.kk >= 0); }
+  basla() { if (!this.baslar) return false; const d = this.d, g = [0, 1, 2, 3, 4]; for (let i = 4; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [g[i], g[j]] = [g[j], g[i]]; } d.oyn.forEach((p, i) => { p.gir = g[i]; p.sure = p.kal = null; p.cik = 0; }); d.son = null; d.el++; d.faz = 'geri'; d.bas = simdi() + 5500; this.yay(); return true; }
+  bitir(id, sure, el) { const d = this.d, p = d.oyn.find(q => q.id === id); if (!p || d.faz !== 'yaris' && d.faz !== 'geri' || el !== d.el || p.sure != null || p.kal != null || !(sure > 0 && sure < 1e5) || d.son && d.bas + sure * 1000 > d.son + 600) { this.yay(true); return; } p.sure = Math.round(sure * 100) / 100; if (!d.son) d.son = simdi() + this.sinir; this.yay(); }
+  // süre doldu, kuleye m metre kala
+  kaldi(id, m, el) { const d = this.d, p = d.oyn.find(q => q.id === id); if (!p || d.faz !== 'yaris' || el !== d.el || !d.son || simdi() < d.son - 600 || p.sure != null || p.kal != null || !(m >= 0 && m < 1e4)) { this.yay(true); return; } p.kal = Math.max(1, Math.round(m)); this.yay(); }
+  kaldim(m) { if (this.sahipMi) this.kaldi(this.ben, m, this.d.el); else this.yolla({ t: 'kal', m, el: this.d.el }); }
+  get kalan() { return this.d && this.d.son && this.d.faz === 'yaris' ? (this.d.son - this.saat()) / 1000 : null; }
+  bitirdim(sure) { if (this.sahipMi) this.bitir(this.ben, sure, this.d.el); else this.yolla({ t: 'bitti', sure, el: this.d.el }); }
+  at(id) { const d = this.d; if (d.faz === 'lobi') d.oyn = d.oyn.filter(p => p.id !== id); else { const p = d.oyn.find(q => q.id === id); if (p) p.cik = 1; } this.yay(); }
+  // bitenler süreye göre, sonra süresi dolanlar kalan yola göre, sonra yarışanlar
+  siralama() { return this.d.oyn.slice().sort((a, b) => (a.sure ?? (a.kal != null ? 1e6 + a.kal : 1e9)) - (b.sure ?? (b.kal != null ? 1e6 + b.kal : 1e9)) || a.gir - b.gir); }
+  get hepsiBitti() { return this.d.oyn.every(p => p.sure != null || p.kal != null || p.cik || !this.acikMi(p.id)); }
+  yeniEl() { if (!this.sahipMi) return; const d = this.d; d.gecen = [...(d.gecen || []), d.no].slice(-80); d.no = this.yeniNo(d.gecen); d.faz = 'lobi'; d.oyn = d.oyn.filter(p => !p.cik && this.acikMi(p.id)); d.son = null; d.oyn.forEach(p => { p.sure = p.kal = null; }); this.yay(); }
+  kapat() { if (this.bitti) return; this.bitti = true; clearInterval(this.zam); const a = this.ag; if (a) { if (this.d) { if (this.sahipMi) { const y = this.d.oyn.find(p => p.id !== this.ben && this.acikMi(p.id) && !p.cik); if (y) { const e = this.d, p = e.oyn.find(q => q.id === this.ben); if (e.faz === 'lobi') e.oyn = e.oyn.filter(q => q !== p); else if (p) p.cik = 1; a.yolla({ t: 'devir', y: y.id, d: e }); } } a.yolla({ t: 'cik' }); } setTimeout(() => a.kapat(), 400); } } }
