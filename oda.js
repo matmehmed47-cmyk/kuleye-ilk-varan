@@ -1,7 +1,7 @@
 // Odanın kuralları (ekran bilmez). Sahip = odayı kuran; durumu o yönetir, kaybolursa sıradaki oyuncu devralır.
 // Durum: { sahip, rev, faz: 'lobi'|'geri'|'yaris', el, no, sev, mek (seçilen mekân, 2 rastgele), gun (0 gece, 1 gündüz), mk (oynanan mekân), bas, son, oyn: [{ id, kk, gir, sure, kal, cik }] }   zamanlar sahibin saatiyle ms
 // İlk kişi kuleye varınca son = o an + SURE; süre dolunca bitiremeyenler kuleye kalan yolu (kal, metre) bildirir.
-import { agKur, kimlik } from './ag.js?v=1798042773';
+import { agKur, kimlik } from './ag.js?v=1798048463';
 export const EN_COK = 5, SURE = 90000; export const mekCek = (m) => m === 2 ? (Math.random() < 0.5 ? 0 : 1) : m === 1 ? 1 : 0; const simdi = () => Date.now(), tam = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
 // gelen durum bozuksa hiç alınmaz (yanlış tip döngüyü durdurabilir)
 const duzgun = (d) => !!d && typeof d.sahip === 'string' && tam(d.rev, 0, 1e9) && tam(d.el, 0, 1e9) && tam(d.no, 0, 1e6) && tam(d.sev, 0, 2) && (d.mek == null || tam(d.mek, 0, 2)) && (d.mk == null || tam(d.mk, 0, 1)) && (d.gun == null || tam(d.gun, 0, 1)) && Number.isFinite(d.bas) && (d.son == null || Number.isFinite(d.son)) && ['lobi', 'geri', 'yaris'].includes(d.faz) && (d.gecen == null || Array.isArray(d.gecen)) && Array.isArray(d.oyn) && d.oyn.length <= EN_COK && d.oyn.every(p => p && typeof p.id === 'string' && tam(p.kk, d.faz === 'lobi' ? -1 : 0, 4) && tam(p.gir, 0, 4) && (p.sure == null || Number.isFinite(p.sure)) && (p.kal == null || Number.isFinite(p.kal)));
