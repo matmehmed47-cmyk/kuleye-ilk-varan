@@ -1,6 +1,6 @@
 // Mısır tarlası: kuru mısır saplarından duvar, oyulmuş balkabakları, saman balyaları. Bütün dokular burada çizilir.
 import * as THREE from 'three';
-import { YARI } from './labirent.js?v=1798024220';
+import { YARI } from './labirent.js?v=1798025605';
 const TAU = Math.PI * 2; let q = 9; const z01 = () => (q = q * 16807 % 2147483647) / 2147483647, ar = (a, b) => a + (b - a) * z01();
 export const Ms = {}; const zaman = { value: 0 }; export const ruzgar = (t) => { zaman.value = t; };
 const tuv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -21,7 +21,7 @@ export function misirHazirla(mat, ck) { if (Ms.sap) return; q = 9;
   // saydam yerlerin rengi saman: uzakta kenarlar kararmasın
   const D = x.getImageData(0, 0, W, W), d = D.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3] < 12) { d[i] = 128; d[i + 1] = 108; d[i + 2] = 66; d[i + 3] = 0; }
   const t = new THREE.DataTexture(new Uint8Array(d.buffer), W, W, THREE.RGBAFormat); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.needsUpdate = true;
-  Ms.sap = new THREE.MeshStandardMaterial({ map: t, vertexColors: true, roughness: 0.8, alphaTest: 0.34, side: THREE.DoubleSide }); const eski = ck; Ms.sap.onBeforeCompile = (s) => { eski(s); s.uniforms.zmn = zaman; s.vertexShader = 'uniform float zmn;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+  Ms.sap = new THREE.MeshLambertMaterial({ map: t, vertexColors: true, alphaTest: 0.34, side: THREE.DoubleSide }); const eski = ck; Ms.sap.onBeforeCompile = (s) => { eski(s); s.uniforms.zmn = zaman; s.vertexShader = 'uniform float zmn;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
     { float k=pow(max(0.,position.y)/2.8,2.),f=zmn*1.25+position.x*.55+position.z*.4; transformed.x+=k*(.055*sin(f)+.02*sin(f*3.1+position.z*4.)); transformed.z+=k*(.045*cos(f*.9)+.018*sin(f*2.7+position.x*5.)); }`); };
   // duvarın içi: üst üste binmiş saplar, yanlara döşenir
   const c2 = tuv(W, W), y = c2.getContext('2d'); y.lineCap = 'round'; y.fillStyle = '#1a150a'; y.fillRect(0, 0, W, W); for (let k = 0; k < 4; k++) for (let i = 0; i < 13; i++) { const X = (i + ar(-0.4, 0.4) + 0.5) * W / 13, m = 0.42 + k * 0.2, by = W * ar(0.98, 1.12), s0 = q; for (const o of [-W, 0, W]) { if (o && (X + o < -170 || X + o > W + 170)) continue; q = s0; y.save(); y.translate(o, 0); bitki(y, X, W + 6, by, m); y.restore(); } }
@@ -35,7 +35,7 @@ export function misirDuvar(L, Orgu, rnd, rr, O, Y) { const I = new Orgu(), B = n
   for (const w of L.duvar) { let l = rnd() * 5; const o = YARI - 0.07;
     for (let i = 1; i < w.length; i++) { const [ax, az] = w[i - 1], [bx, bz] = w[i], d = Math.hypot(bx - ax, bz - az); if (d < 1e-4) continue; const tx = (bx - ax) / d, tz = (bz - az) / d, nx = -tz, nz = tx, k0 = [0.34, 0.34, 0.34], k1 = [1, 1, 1];
       for (const s of [1, -1]) { const P = (e, y) => [ax + tx * e + nx * s * o, y, az + tz * e + nz * s * o], a = s > 0 ? -0.04 : d + 0.04, b = s > 0 ? d + 0.04 : -0.04, N = [nx * s, 0.12, nz * s], U = (e) => (l + e) / 2.4 * s; for (const [y0, y1, c0, c1] of [[0, 1.1, k0, [0.8, 0.8, 0.8]], [1.1, H, [0.8, 0.8, 0.8], k1]]) I.dort([P(a, y0), P(b, y0), P(b, y1), P(a, y1)], N, [[U(a), y0 / 2.5], [U(b), y0 / 2.5], [U(b), y1 / 2.5], [U(a), y1 / 2.5]], [c0, c0, c1, c1]);
-        for (let e = rnd() * 0.23; e < d; e += rr(0.2, 0.28)) sap(ax + tx * e + nx * s * (YARI + rr(-0.05, 0.03)), az + tz * e + nz * s * (YARI + rr(-0.05, 0.03)), tx, tz, [nx * s * 0.85, 0.35, nz * s * 0.85], rr(2.3, 2.85), 1);
+        for (let e = rnd() * 0.23; e < d; e += rr(0.26, 0.36)) sap(ax + tx * e + nx * s * (YARI + rr(-0.05, 0.03)), az + tz * e + nz * s * (YARI + rr(-0.05, 0.03)), tx, tz, [nx * s * 0.85, 0.35, nz * s * 0.85], rr(2.3, 2.85), 1);
         for (let e = rnd() * 0.6; e < d; e += 0.55) { const x = ax + tx * e + nx * s * (YARI + 0.1), z = az + tz * e + nz * s * (YARI + 0.1), h = rr(0.2, 0.36), i2 = Math.floor(rnd() * 4) / 4, yy = rr(0.1, 0.2), k = rr(1, 1.5), kk = [k * 1.35, k, k * 0.5]; O.dort([[x - tx * h, -0.01, z - tz * h], [x + tx * h, -0.01, z + tz * h], [x + tx * h, yy, z + tz * h], [x - tx * h, yy, z - tz * h]], [0, 1, 0], [[i2, 0.2], [i2 + 0.25, 0.2], [i2 + 0.25, 0.262], [i2, 0.262]], [kk, kk, kk, kk]); }
         const G = (e, r) => [ax + tx * e + nx * s * r, 0.006, az + tz * e + nz * s * r]; Y.dort([G(a, 0.95), G(b, 0.95), G(b, 0.1), G(a, 0.1)], [0, 1, 0], [[0, 0], [0, 0], [0, 1], [0, 1]], [bir, bir, bir, bir]); }
       const T = (e, s) => [ax + tx * e + nx * o * s, H, az + tz * e + nz * o * s], t4 = [T(-0.04, 1), T(d + 0.04, 1), T(d + 0.04, -1), T(-0.04, -1)], kt = [0.7, 0.7, 0.7]; I.dort(t4, [0, 1, 0], t4.map(v => [v[0] / 2.4, 0.7 + (v[2] - Math.floor(v[2])) * 0.05]), [kt, kt, kt, kt]);
