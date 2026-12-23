@@ -1,5 +1,5 @@
 // Korkutan figürler ve ne zaman çıkacakları. Her oyuncunun korkusu yalnız kendi ekranındadır, yürümeyi durdurmaz.
-import * as THREE from 'three'; import { birlestir } from './kukla.js?v=1798031995'; import { kadinYap, ellerYap, kargaYap, yuzsuzYap } from './figurler.js?v=1798031995';
+import * as THREE from 'three'; import { birlestir } from './kukla.js?v=1798032965'; import { kadinYap, ellerYap, kargaYap, yuzsuzYap } from './figurler.js?v=1798032965';
 const TAU = Math.PI * 2, V3 = THREE.Vector3; let sd = 5; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * rnd();
 const gur = (x, y, z) => Math.sin(x * 1.7 + y * 2.3 + 1.1) * Math.sin(z * 2.1 - y * 1.3 + .4) * .6 + Math.sin(x * 4.3 - z * 3.7 + y * 5.1) * .28 + Math.sin(x * 9.1 + y * 11.3 + z * 7.7) * .12;
 const m4 = (x, y, z, e, s) => new THREE.Matrix4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(e || [0, 0, 0]))), new V3(...(s || [1, 1, 1])));
