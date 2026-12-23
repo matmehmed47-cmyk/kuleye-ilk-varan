@@ -111,4 +111,4 @@ export function kuklaYap(o, sira = 0) { sd = 1000 + sira * 77;
     ub.rotation.x = 0.13 * k * w; ub.rotation.y = 0.1 * s * w; ub.rotation.z = 0.02 * s * w; ub.scale.y = 1 + 0.006 * Math.sin(t * 2.1) * (1 - w); bas.rotation.y = -0.08 * s * w + (1 - w) * 0.1 * Math.sin(t * 0.6 + sira); bas.rotation.x = -0.09 * k * w;
     ic.position.y = Math.abs(c) * 0.035 * w + (poz === 'sevin' ? Math.abs(Math.sin(t * 5)) * 0.16 : 0) - 0.02 * w;
     kirp -= dt; const kapa = kirp < 0.12; if (kirp < 0) kirp = 2 + Math.random() * 3.5; if ((ym.material.map === kp) !== kapa) ym.material.map = kapa ? kp : ac; }
-  return { g, oynat, o, bas, yuz: ym, huzme: (v) => { isin.visible = v; }, fener: fenerG }; }
+  return { g, oynat, o, bas, kol, dirsek, yuz: ym, huzme: (v) => { isin.visible = v; }, fener: fenerG }; }
