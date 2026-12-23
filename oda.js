@@ -1,7 +1,7 @@
 // Odanın kuralları (ekran bilmez). Sahip = odayı kuran; durumu o yönetir, kaybolursa sıradaki oyuncu devralır.
 // Durum: { sahip, rev, faz: 'lobi'|'geri'|'yaris', el, no, sev, mek (seçilen mekân, 2 rastgele), mk (oynanan mekân), bas, son, oyn: [{ id, kk, gir, sure, kal, cik }] }   zamanlar sahibin saatiyle ms
 // İlk kişi kuleye varınca son = o an + SURE; süre dolunca bitiremeyenler kuleye kalan yolu (kal, metre) bildirir.
-import { agKur, kimlik } from './ag.js?v=1798033566';
+import { agKur, kimlik } from './ag.js?v=1798034404';
 export const EN_COK = 5, SURE = 90000; export const mekCek = (m) => m === 2 ? (Math.random() < 0.5 ? 0 : 1) : m === 1 ? 1 : 0; const simdi = () => Date.now(), tam = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
 // gelen durum bozuksa hiç alınmaz (yanlış tip döngüyü durdurabilir)
 const duzgun = (d) => !!d && typeof d.sahip === 'string' && tam(d.rev, 0, 1e9) && tam(d.el, 0, 1e9) && tam(d.no, 0, 1e6) && tam(d.sev, 0, 2) && (d.mek == null || tam(d.mek, 0, 2)) && (d.mk == null || tam(d.mk, 0, 1)) && Number.isFinite(d.bas) && (d.son == null || Number.isFinite(d.son)) && ['lobi', 'geri', 'yaris'].includes(d.faz) && (d.gecen == null || Array.isArray(d.gecen)) && Array.isArray(d.oyn) && d.oyn.length <= EN_COK && d.oyn.every(p => p && typeof p.id === 'string' && tam(p.kk, d.faz === 'lobi' ? -1 : 0, 4) && tam(p.gir, 0, 4) && (p.sure == null || Number.isFinite(p.sure)) && (p.kal == null || Number.isFinite(p.kal)));
@@ -22,7 +22,7 @@ export class Oda {
     if (this.sahipMi) { let deg = false; if (d.faz === 'lobi') { const k = d.oyn.filter(p => p.id === this.ben || n - this.gordum(p.id) < 15000); if (k.length !== d.oyn.length) { d.oyn = k; deg = true; } } if (d.faz === 'geri' && n >= d.bas) { d.faz = 'yaris'; deg = true; } if (deg) this.yay(); else if (n - this.sonHal > 900) this.yay(true); }
     else { if (n - (this.sonSaat || 0) > (this.enRtt > 400 ? 700 : 3000)) { this.sonSaat = n; this.yolla({ t: 'saat', a: n }); } if (!this.kendim && !this.red) this.yolla({ t: 'gir' });
       if (n - this.gordum(d.sahip) > 9000) { const y = d.oyn.filter(p => p.id !== d.sahip && this.acikMi(p.id))[0]; if (y && y.id === this.ben) { const f = this.fark; d.bas -= f; if (d.son) d.son -= f; this.fark = 0; d.sahip = this.ben; d.rev += 100; this.olay('sahip'); this.yay(); } } }
-    if (n - (this.sonVar || 0) > 2000) { this.sonVar = n; this.yolla({ t: 'nabiz' }); } }
+    this.kedi(this.kediR); if (n - (this.sonVar || 0) > 2000) { this.sonVar = n; this.yolla({ t: 'nabiz' }); } }
   yay(ayni) { if (!this.sahipMi) return; if (!ayni) { this.d.rev++; this.olay('durum'); } this.sonHal = simdi(); this.yolla({ t: 'oda', d: this.d, z: simdi() }); }
   kabul(d, z) { const e = this.d; if (e && (d.rev < e.rev || d.rev === e.rev && d.sahip > e.sahip)) return; const sahipti = this.sahipMi; if (e && e.sahip !== d.sahip) { this.enRtt = 1e9; this.sonSaat = 0; } if (z != null && this.enRtt > 1e8 && d.sahip !== this.ben) this.fark = z - simdi(); const yeni = !e || d.rev !== e.rev || d.sahip !== e.sahip; this.d = d; if (this.kendim || yeni && d.faz === 'lobi') this.red = null; if (sahipti && d.sahip !== this.ben) this.olay('durum'); else if (yeni) this.olay('durum'); }
   al(m) { if (this.bitti) return; this.gor.set(m.k, simdi()); const d = this.d;
@@ -35,6 +35,7 @@ export class Oda {
       case 'gir': if (this.sahipMi) { if (d.oyn.some(p => p.id === m.k)) { this.yay(true); return; } if (d.oyn.length >= EN_COK) this.yolla({ t: 'red', h: m.k, y: 'Oda dolu, en çok 5 kişi oynanır.' }); else if (d.faz !== 'lobi') this.yolla({ t: 'red', h: m.k, y: 'Yarış başlamış. Bu el bitince tekrar dene.' }); else { d.oyn.push({ id: m.k, kk: -1, gir: 0, sure: null }); this.yay(); } } break;
       case 'red': if (m.h === this.ben && !this.kendim) this.red = m.y; break;
       case 'kukla': if (this.sahipMi) this.ver(m.k, m.i); break;
+      case 'kedi': if (this.sahipMi) this.kediVer(m.k, m.r); break;
       case 'bitti': if (this.sahipMi) this.bitir(m.k, m.sure, m.el); break;
       case 'kal': if (this.sahipMi) this.kaldi(m.k, m.m, m.el); break;
       case 'cik': if (this.sahipMi) this.at(m.k); else if (d && m.k === d.sahip) this.gor.set(m.k, simdi() - 8500); break;
@@ -44,6 +45,9 @@ export class Oda {
       case 'izle': this.olay('izle', m); } }
   ver(id, i) { const d = this.d, p = d.oyn.find(q => q.id === id); if (!p || d.faz !== 'lobi' || !tam(i, -1, 4)) return; if (i >= 0 && d.oyn.some(q => q.id !== id && q.kk === i)) { this.yay(true); return; } if (p.kk !== i) { p.kk = i; this.yay(); } }
   kukla(i) { if (this.sahipMi) this.ver(this.ben, i); else this.yolla({ t: 'kukla', i }); }
+  // Büşra'nın kuklasını alanın kedi rengi (0 tekir, 1 sarman, 2 beyaz); ileti kaybolursa tik yeniden söyler
+  kediVer(id, r) { const p = this.d.oyn.find(q => q.id === id); if (p && tam(r, 0, 2) && (p.r || 0) !== r) { p.r = r; this.yay(); } }
+  kedi(r) { this.kediR = r; const p = this.kendim; if (r == null || !p || (p.r || 0) === r) return; if (this.sahipMi) this.kediVer(this.ben, r); else this.yolla({ t: 'kedi', r }); }
   seviye(s) { if (this.sahipMi && this.d.faz === 'lobi') { this.d.sev = s; this.yay(); } }
   mekan(m) { if (this.sahipMi && this.d.faz === 'lobi' && tam(m, 0, 2) && m !== this.d.mek) { this.d.mek = m; this.d.mk = mekCek(m); this.yay(); } }
   get baslar() { const d = this.d; return this.sahipMi && d.faz === 'lobi' && d.oyn.length > 1 && d.oyn.every(p => p.kk >= 0); }
