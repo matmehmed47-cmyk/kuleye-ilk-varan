@@ -106,7 +106,8 @@ export function kuklaYap(o, sira = 0) { sd = 1000 + sira * 77;
       let kx = A * 0.95 * q, kz = i ? 0.1 : -0.1, dx = -0.18 - 0.85 * k * w;
       if (!i && fenerG.visible && poz !== 'sevin' && poz !== 'bekle') { kx = -0.42 + 0.05 * s * w; kz = -0.06; dx = -1.06 + 0.06 * c * w; }
       if (poz === 'sevin') { kx = -0.12; kz = (i ? 1 : -1) * (2.6 + 0.22 * Math.sin(t * 9)); dx = -0.25; } else if (poz === 'salla' && i) { kx = -0.2; kz = 2.35 + 0.3 * Math.sin(t * 8); dx = -0.35; }
-      kol[i].rotation.x = yum(kol[i].rotation.x, kx, h); kol[i].rotation.z = yum(kol[i].rotation.z, kz, h); dirsek[i].rotation.x = yum(dirsek[i].rotation.x, dx, h); });
+      if (i && poz === 'nisan') { kx = -2.75; kz = 0.22; dx = -1.15; } else if (i && poz === 'at') { kx = -1.25; kz = 0.05; dx = -0.12; }   // sis bombası
+      kol[i].rotation.x = yum(kol[i].rotation.x, kx, i && poz === 'at' ? Math.min(1, dt * 22) : h); kol[i].rotation.z = yum(kol[i].rotation.z, kz, h); dirsek[i].rotation.x = yum(dirsek[i].rotation.x, dx, h); });
     ub.rotation.x = 0.13 * k * w; ub.rotation.y = 0.1 * s * w; ub.rotation.z = 0.02 * s * w; ub.scale.y = 1 + 0.006 * Math.sin(t * 2.1) * (1 - w); bas.rotation.y = -0.08 * s * w + (1 - w) * 0.1 * Math.sin(t * 0.6 + sira); bas.rotation.x = -0.09 * k * w;
     ic.position.y = Math.abs(c) * 0.035 * w + (poz === 'sevin' ? Math.abs(Math.sin(t * 5)) * 0.16 : 0) - 0.02 * w;
     kirp -= dt; const kapa = kirp < 0.12; if (kirp < 0) kirp = 2 + Math.random() * 3.5; if ((ym.material.map === kp) !== kapa) ym.material.map = kapa ? kp : ac; }
