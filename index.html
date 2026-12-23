@@ -60,5 +60,13 @@ input{user-select:text;-webkit-user-select:text}
 <div id="tepki"></div><div id="duyuru" hidden role="status"><b></b><span></span></div><div id="kalan" hidden></div><div id="baglanti" hidden role="status">Bağlantı koptu, yeniden bağlanıyor</div>
 <div id="yuk">Labirent hazırlanıyor</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script>window.addEventListener('error',function(e){var y=document.getElementById('yuk');y.hidden=false;y.textContent='Oyun açılamadı. İnternetini kontrol edip sayfayı yenile. ('+(e.message||'dosya yüklenemedi')+')'},true);window.addEventListener('unhandledrejection',function(){var y=document.getElementById('yuk');if(!y.hidden)y.textContent='Oyun açılamadı. İnternetini kontrol edip sayfayı yenile.'})</script>
+<script>(function(){
+// Yalnız oyunun kendi dosyaları açılışta hata verirse ekran kapanır. Tarayıcıların sayfaya eklediği kodların hatası (WebViewJavascriptBridge gibi) oyunu durdurmaz.
+var y=document.getElementById('yuk'),kok=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,''),NET='Oyun açılamadı. İnternetini kontrol edip sayfayı yenile.',CHR='Bu tarayıcı oyunu açamadı. Linki Chrome ile aç.';
+function bizim(u){return !!u&&/\.js(\?|$)/.test(u)&&(u.indexOf(kok)===0||u.indexOf('cdn.jsdelivr.net/npm/three')>0)}
+function yaz(m){if(!y.hidden)y.textContent=m}
+window.addEventListener('error',function(e){if(y.hidden)return;var t=e.target,m=e.message||'';if(t&&t.tagName==='SCRIPT'){if(bizim(t.src))yaz(NET);return}if(/module specifier/.test(m)||bizim(e.filename))yaz(/WebGL|module specifier|SyntaxError/.test(m)?CHR:NET+' ('+m+')')},true);
+window.addEventListener('unhandledrejection',function(){setTimeout(function(){yaz(NET)},12000)});
+setTimeout(function(){if(y.textContent.indexOf('hazırlanıyor')>0)yaz('İnternet yavaş, labirent hâlâ yükleniyor. Biraz daha bekle.')},25000);
+})()</script>
 <script type="module" src="oyun.js"></script></body></html>
