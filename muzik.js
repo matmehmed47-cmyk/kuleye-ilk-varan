@@ -1,15 +1,19 @@
 // Fon müziği: herkes kendi telefonunda istediği parçaları ekler, yarışta sırayla çalar. Dosyalar m/*.mp3 (tasarim/muzik/yap.py üretir, -18 LUFS). Hiç eklemeyene dosya inmez.
 // Tek <audio> kullanılır: iPhone bir dokunuşla yalnız o öğeye izin verir; ses düzeyi iPhone'da ancak WebAudio üstünden ayarlanır (SES.muzikYolu).
 const CC4 = 'CC BY 4.0', CC3 = 'CC BY 3.0', CC0 = 'CC0', OGA = 'https://opengameart.org/content/', INC = 'https://incompetech.com/music/royalty-free/index.html?isrc=';
+// k: 1 korkutucu bölümünde
 export const PARCA = [
-  { d: 'kalp', ad: 'Kalp Atışı', his: 'Karanlık, dup dup', e: '💓', r: '#8f1f33', on: 10, as: 'Heartbeat', kim: 'tcarisland', l: CC4, u: OGA + 'heartbeat' },
+  { d: 'oyuncak', ad: 'Bozuk Oyuncak', his: 'Ağır davul, oyuncak piyano', e: '🤡', r: '#7a1f4d', on: 0, as: 'Pop Goes the Weasel', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1100724', k: 1 },
+  { d: 'ninni', ad: 'Gel Oynayalım', his: 'Ürkütücü çocuk şarkısı', e: '👧', r: '#54306e', on: 20, as: 'Come Play with Me', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1400042', k: 1 },
+  { d: 'ev', ad: 'Lanetli Ev', his: 'Tüyler ürperten kemanlar', e: '🏚️', r: '#3b4a3a', on: 0, as: 'This House', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1500055', k: 1 },
+  { d: 'diyar', ad: 'Korku Diyarı', his: 'Piyano ve ani vuruşlar', e: '👹', r: '#7c2a12', on: 15, as: 'Welcome to HorrorLand', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1500070', k: 1 },
+  { d: 'sus', ad: 'Sakın Ses Çıkarma', his: 'Koro, gittikçe büyür', e: '🤫', r: '#24465c', on: 10, as: 'Hush', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1400004', k: 1 },
+  { d: 'kalp', ad: 'Kalp Atışı', his: 'Karanlık, dup dup', e: '💓', r: '#8f1f33', on: 10, as: 'Heartbeat', kim: 'tcarisland', l: CC4, u: OGA + 'heartbeat', k: 1 },
   { d: 'kovala', ad: 'Kovalamaca', his: 'Davullu, sert', e: '🥁', r: '#a34a14', on: 20, as: 'Movement Proposition', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1100778' },
   { d: 'zaman', ad: 'Zaman Daralıyor', his: 'Gergin, acele ettirir', e: '⏳', r: '#1f5f7a', on: 0, as: 'Running Out of Time', kim: 'Eric Matyas (www.soundimage.org)', l: CC3, u: OGA + 'running-out-of-time-looping' },
   { d: 'kosu', ad: 'Hızlı Koşu', his: 'Elektronik, tempolu', e: '⚡', r: '#5a36a0', on: 8, as: 'Chase!', kim: 'Ted Kerr', l: CC0, u: OGA + 'chase' },
-  { d: 'samata', ad: 'Şamata', his: 'Neşeli, komik', e: '🤪', r: '#9a7a10', on: 0, as: 'Run Amok', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1400024' },
-  { d: 'col', ad: 'Çöl Rüzgârı', his: 'Doğu ezgili, davullu', e: '🏜️', r: '#a8661c', on: 0, as: 'The Eternal Sands', kim: 'HitCtrl', l: CC3, u: OGA + 'fantasy-music-the-eternal-sands' },
-  { d: 'atari', ad: 'Atari Salonu', his: 'Oyun salonu, tekno', e: '🕹️', r: '#1c7a55', on: 0, as: 'Empacotatron', kim: 'Fupi', l: CC0, u: OGA + 'empacotatron' },
-  { d: 'savas', ad: 'Büyük Savaş', his: 'Film gibi, en güçlüsü', e: '🎺', r: '#3d4a63', on: 25, as: 'Volatile Reaction', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1400039' }];
+  { d: 'savas', ad: 'Büyük Savaş', his: 'Film gibi, en güçlüsü', e: '🎺', r: '#3d4a63', on: 25, as: 'Volatile Reaction', kim: 'Kevin MacLeod (incompetech.com)', l: CC4, u: INC + 'USUAN1400039' },
+  { d: 'col', ad: 'Çöl Rüzgârı', his: 'Doğu ezgili, davullu', e: '🏜️', r: '#a8661c', on: 0, as: 'The Eternal Sands', kim: 'HitCtrl', l: CC3, u: OGA + 'fantasy-music-the-eternal-sands' }];
 const DUZ = [0.17, 0.3, 0.5], SESSIZ = 'data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 export function muzikKur({ $, SES, ac: sesAc, acilinca }) {
   const bul = (d) => PARCA.find(p => p.d === d), yer = (d) => new URL('m/' + d + '.mp3', import.meta.url).href;
@@ -34,7 +38,7 @@ export function muzikKur({ $, SES, ac: sesAc, acilinca }) {
     if (!yol || !calan) return; const v = DUZ[duz] * (dinle === calan ? 1 : 1 - 0.75 * Math.min(1, o.kis || 0)) * (y === calan ? 1 : 0) ; if (Math.abs(v - sonV) > 0.004) { yol.git(v, v < sonV ? 0.09 : 0.45); sonV = v; }
     if ((hizT -= dt) < 0) { hizT = 0.5; const h = dinle === calan ? 1 : Math.round((1 + 0.12 * Math.min(1, o.hiz || 0)) * 50) / 50; if (el.playbackRate !== h) el.playbackRate = h; } }
   // ---- pencere ----
-  const kart = PARCA.map(p => { const k = document.createElement('div'); k.className = 'mk'; k.style.setProperty('--r', p.r); const d = document.createElement('button'), y = document.createElement('div'), e = document.createElement('button'), b = document.createElement('b'), s = document.createElement('span'); d.className = 'mdin'; e.className = 'mekle'; b.textContent = p.ad; s.textContent = p.his; y.append(b, s); k.append(d, y, e); $('mlis').append(k);
+  const kart = PARCA.map((p, i) => { if (!i || !p.k !== !PARCA[i - 1].k) { const h = document.createElement('h3'); h.textContent = p.k ? '👻 Korkutucu' : '🏃 Heyecanlı'; $('mlis').append(h); } const k = document.createElement('div'); k.className = 'mk'; k.style.setProperty('--r', p.r); const d = document.createElement('button'), y = document.createElement('div'), e = document.createElement('button'), b = document.createElement('b'), s = document.createElement('span'); d.className = 'mdin'; e.className = 'mekle'; b.textContent = p.ad; s.textContent = p.his; y.append(b, s); k.append(d, y, e); $('mlis').append(k);
     d.onclick = () => { sesAc(); dinle = dinle === p.d ? null : p.d; bozuk.delete(p.d); bek = 0; if (istenen() !== calan) gec(); yaz(); };
     e.onclick = () => { sesAc(); const i = liste.indexOf(p.d); if (i >= 0) { const simdi = liste[sira % liste.length]; liste.splice(i, 1); const n = liste.indexOf(simdi); sira = n >= 0 ? n : liste.length ? i % liste.length : 0; } else { liste.push(p.d); if (yaris && !dinle) sira = liste.length - 1; } bek = 0; hata = 0; sakla(); if (!dinle && istenen() !== calan) gec(); yaz(); }; return { p, k, d, s, e }; });
   function yaz() { const n = liste.length, t = n ? `🎵 ${n} müzik ekli` : '🎵 Müzik ekle'; for (const i of ['muzG', 'muzO']) if ($(i).textContent !== t) { $(i).textContent = t; $(i).classList.toggle('var', n > 0); }
