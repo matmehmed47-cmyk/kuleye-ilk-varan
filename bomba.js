@@ -1,6 +1,6 @@
 // Gündüzün sis bombası: herkesin kendi kapısının bölgesinde iki tane durur, üstünden geçen alır, basılı tutup baktığı yöne atar.
 // Atan telefon düşeceği yeri herkese söyler; her ekran uçuşu ve sisi oda saatine göre kendisi oynatır.
-import * as THREE from 'three'; import { birlestir } from './kukla.js?v=1798112378';
+import * as THREE from 'three'; import { birlestir } from './kukla.js?v=1798118903';
 export const SIS = 4, CAP = 8, ENAZ = 10 /* sis 8 m yayılır, atan kendi sisinde kalmasın */, ENCOK = 28, DOLUM = 1.1, FITIL = 0.5; const TUT = 14, SLOT = 5, G = 11;
 const TAU = Math.PI * 2, yum = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, sure = (u) => 0.55 + u * 0.045, $ = (k) => document.getElementById(k);
 // iki bombanın yeri: birinci kapı için seçilir, öbür kapılara döndürülür; yol uzunluğu herkese eşittir
