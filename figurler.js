@@ -1,6 +1,6 @@
 // Korku figürleri: beyazlı kadın, çitten uzanan eller, karga sürüsü, yüzsüz arkadaş. Hepsi kodla kurulur.
 // Ortak arayüz: userData.oynat(dt, guc 0..1), userData.yuz (kameraya gelecek nokta), userData.mesafe
-import * as THREE from 'three'; import { birlestir, tup, basGeo, tutam, MAT, kuklaYap, KISILER } from './kukla.js?v=1798118903';
+import * as THREE from 'three'; import { birlestir, tup, basGeo, tutam, MAT, kuklaYap, KISILER } from './kukla.js?v=1798119254';
 const TAU = Math.PI * 2, V3 = THREE.Vector3, rr = (a, b) => a + (b - a) * Math.random(), BIR = new THREE.Matrix4(), UP = new V3(0, 1, 0);
 const m4 = (x, y, z, s, e) => new THREE.Matrix4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(e || [0, 0, 0]))), new V3(...(s || [1, 1, 1])));
 const bogum = (L, a, b, r1, r2, c, t = 0) => { const d = b.clone().sub(a), u = d.length(); L.push([new THREE.CylinderGeometry(r2, r1, u, 9, 1), c, new THREE.Matrix4().compose(a.clone().addScaledVector(d, .5), new THREE.Quaternion().setFromUnitVectors(UP, d.normalize()), new V3(1, 1, 1)), t], [new THREE.SphereGeometry(r2 * 1.1, 9, 7), c, m4(b.x, b.y, b.z), t]); };

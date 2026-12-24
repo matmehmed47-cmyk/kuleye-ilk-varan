@@ -1,7 +1,7 @@
 // Yer değiştirme kartı: yarıştan önce kura (herkes kapalı kart seçer, 4-5 kişide 2, 2-3 kişide 1 kişiye çıkar; kimde olduğu gizli),
 // kazananın yolunda yanlış sapakta duran kart (yalnız sahibi görür) ve yer değişirken ayak altında açılan girdap.
 // Kimin kazandığını oda.basla çeker (d.krt); kuradaki seçim yalnız gösteridir. Değişimin kendisi tuzak.js içinde ('yer').
-import * as THREE from 'three'; import { simsekYer } from './simsek.js?v=1798118903';
+import * as THREE from 'three'; import { simsekYer } from './simsek.js?v=1798119254';
 const $ = (k) => document.getElementById(k), yum = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 // kart yüzü: tur 'arka' (kapalı), 'degis' (iki ok), 'bos'
 function kartCiz(tur) {
@@ -18,7 +18,7 @@ const yuzler = {}; export const kartYuz = (t) => yuzler[t] || (yuzler[t] = kartC
 // ---- kura ekranı ----
 export const KURA_AC = 5.8, KURA_BIT = 3.3;   // yarışa bu kadar sn kala: seçmeyenin kartı açılır, ekran kapanır
 export function kuraKur(o) { let el = -1, acik = false, secti = false; const kapat = () => { if (acik) { acik = false; $('kura').hidden = true; o.kapandi(); } };
-  const sec = (b) => { if (secti || !acik) return; secti = true; const od = o.oda(), cikti = (od.d.krt || []).includes(od.ben); b.style.setProperty('--on', kartUrl(cikti ? 'degis' : 'bos')); b.classList.add('ac'); $('kuraK').classList.add('bitti'); o.ses.kagit(1); setTimeout(() => { if (!acik) return; $('kuraB').textContent = cikti ? 'Yer değiştirme kartı sende!' : 'Boş çıktı'; $('kuraY').textContent = cikti ? 'Yolundaki yanlış bir sapakta duruyor. Bul, al, kimseye söyleme.' : 'Kartın kimde olduğu gizli. Dikkatli ol, kalkanını sakla.'; if (cikti) [660, 880, 1320].forEach((f, i) => o.nota(f, i * 0.1, 0.3, 0.13)); else o.nota(260, 0, 0.3, 0.1); }, 420); };
+  const sec = (b) => { if (secti || !acik) return; secti = true; const od = o.oda(), cikti = (od.d.krt || []).includes(od.ben); b.style.setProperty('--on', kartUrl(cikti ? 'degis' : 'bos')); b.classList.add('ac'); $('kuraK').classList.add('bitti'); o.ses.kagit(1); setTimeout(() => { if (!acik) return; $('kuraB').textContent = cikti ? 'Yer değiştirme kartı sende!' : 'Boş çıktı'; $('kuraY').textContent = cikti ? 'Yanlış bir sapakta duruyor. Haritaya bak, yerini gör. Kimseye söyleme.' : 'Kartın kimde olduğu gizli. Dikkatli ol, kalkanını sakla.'; if (cikti) [660, 880, 1320].forEach((f, i) => o.nota(f, i * 0.1, 0.3, 0.13)); else o.nota(260, 0, 0.3, 0.1); }, 420); };
   return { sil: () => { acik = false; el = -1; $('kura').hidden = true; }, get acik() { return acik; }, get secti() { return secti; },
     // kala: yarışın başlamasına kaç sn var (yarış öncesi değilse null)
     guncelle(kala) { const od = o.oda(); if (kala == null || !od || !Array.isArray(od.d.krt)) { kapat(); return; } if (kala < KURA_BIT) { kapat(); return; } if (el !== od.d.el) { el = od.d.el; /* bas'a bakma: oda sahibi değişince o da değişir */ secti = false; acik = true; const k = $('kuraK'); k.textContent = ''; k.className = ''; $('kuraB').textContent = 'Kura: bir kart seç'; $('kuraY').textContent = od.d.krt.length > 1 ? 'İki kişiye yer değiştirme kartı çıkacak.' : 'Bir kişiye yer değiştirme kartı çıkacak.'; for (let i = 0; i < od.d.oyn.length; i++) { const b = document.createElement('button'); b.setAttribute('aria-label', `${i + 1}. kart`); b.style.setProperty('--arka', kartUrl('arka')); b.append(document.createElement('i'), document.createElement('i')); b.onclick = () => sec(b); k.append(b); } $('kura').hidden = false; }
