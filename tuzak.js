@@ -3,7 +3,7 @@
 // Koruma süresi yok: aynı kişiye isteyen istediği an kurar; aynı anda gelenler sıraya girer, hepsi işler.
 // Kuleye ilk varanın ayrı hakkı: bir kez, yarışan herkese (korkut, fener, geri). Ona kalkan işlemez.
 export const KAPALI = 20, FENER = 6, GERI = 20, KALKAN = 1200, YAKIN = 8;
-import { VUR } from './tokat.js?v=1798107527'; import { VUR as KVUR } from './kalas.js?v=1798107527'; import { VUR as DVUR } from './kedisal.js?v=1798107527';
+import { VUR } from './tokat.js?v=1798108326'; import { VUR as KVUR } from './kalas.js?v=1798108326'; import { VUR as DVUR } from './kedisal.js?v=1798108326';
 // ad ekleri: ilgi, belirtme, yönelme
 const EK = { Mehmetnur: ['un', 'u', 'a'], İrem: ['in', 'i', 'e'], Büşra: ['nın', 'yı', 'ya'], Ceren: ['in', 'i', 'e'], Bünyamin: ['in', 'i', 'e'], Biri: ['nin', 'ni', 'ne'] }, ek = (a, i) => EK[a] ? a + '’' + EK[a][i] : a;
 const LEB = '🟡', $ = (k) => document.getElementById(k), NE = ['fener', 'geri'], IM = { fener: '🔦', geri: '⏪' }, simdi = () => performance.now();
