@@ -1,6 +1,6 @@
 // Mısır tarlası: kuru mısır saplarından duvar, oyulmuş balkabakları, saman balyaları. Bütün dokular burada çizilir.
 import * as THREE from 'three';
-import { YARI } from './labirent.js?v=1798108326';
+import { YARI } from './labirent.js?v=1798108857';
 const TAU = Math.PI * 2; let q = 9; const z01 = () => (q = q * 16807 % 2147483647) / 2147483647, ar = (a, b) => a + (b - a) * z01();
 export const Ms = {}; const zaman = { value: 0 }; export const ruzgar = (t) => { zaman.value = t; };
 const tuv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };

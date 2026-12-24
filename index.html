@@ -9,7 +9,7 @@ button{font:inherit;font-weight:700;color:#24331f;background:#ffd66b;border:0;bo
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #b98a1e}button:focus-visible{outline:3px solid #fff}
 button.ikinci{background:#fffdf5;box-shadow:0 3px 0 #a9b39b}
 [hidden]{display:none!important}
-#hud{position:fixed;inset:0;pointer-events:none;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left))}
+#kapa{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 46vmin 38vmin at 50% 72%,rgba(2,4,8,.3) 0,rgba(2,4,8,.72) 45%,rgba(1,2,5,.97) 100%)}#kapa.sis{background:radial-gradient(ellipse 60vmin 50vmin at 50% 70%,rgba(214,224,231,.12) 0,rgba(214,224,231,.55) 50%,rgba(219,228,234,.95) 100%)}#hud{position:fixed;inset:0;pointer-events:none;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left))}
 #ust{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #sure{font-size:26px;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.65)}
 #cik{pointer-events:auto;min-height:44px;background:rgba(12,17,26,.66);color:#fffdf5;box-shadow:none}
@@ -69,7 +69,7 @@ body:has(#kagit:not([hidden])) #duyuru{top:calc(60px + env(safe-area-inset-top))
 #muz details{margin:12px 4px 4px;font-size:14px;font-weight:400;color:#c3cad6}#muz summary{padding:8px 0;cursor:pointer}#muz ul{margin:4px 0;padding-left:18px;display:grid;gap:7px}#muz a{color:#9fc8ff}#malt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;padding-top:12px;font-size:15px}#malt .kume button[aria-pressed=true]{background:#ffd66b;color:#24331f}#mtam{margin-left:auto}@media(max-width:380px){#malt .kume button{padding:0 9px}#ust{gap:6px}.koseler{gap:5px}#izleyen{font-size:13px;line-height:1.25;padding:4px 7px}}@media(max-height:480px){#eOda:has(#kediR:not([hidden])):has(#odaUst:not([hidden])){position:relative}#eOda:has(#kediR:not([hidden])):has(#odaUst:not([hidden])) #muzO{position:absolute;right:0;top:0}}
 @media(max-height:480px){#mic{width:min(100%,720px);padding:9px 12px}#mlis{grid-template-columns:1fr 1fr}#mbas h2{font-size:19px}#myaz{margin:0 0 6px;font-size:14px}#malt{padding-top:8px}}@media(prefers-reduced-motion:reduce){.mk.cal .mdin{animation:none}}
 </style></head><body>
-<canvas id="c" aria-label="Üç boyutlu labirent"></canvas>
+<canvas id="c" aria-label="Üç boyutlu labirent"></canvas><div id="kapa" hidden></div>
 <div id="hud" hidden><div id="ust"><div id="sure">0:00</div><span id="izleyen" hidden></span><div class="koseler"><button id="tamh" aria-label="Tam ekran" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="muzH" aria-label="Müzik ekle">🎵</button><button id="cik">Çık</button></div></div></div>
 <div id="joy" hidden><div id="top"></div></div><div id="ipucu" hidden></div><div id="say" hidden></div><div id="kagit" hidden><canvas width="900" height="900"></canvas><canvas id="kagitN" width="900" height="900"></canvas><i></i></div><button id="hrt" hidden>Harita 3</button>
 <div id="menu" hidden><div><h1>Kuleye İlk Varan</h1><p id="alty"></p></div><div id="alt">
@@ -92,5 +92,5 @@ window.addEventListener('error',function(e){if(y.hidden)return;var t=e.target,m=
 window.addEventListener('unhandledrejection',function(e){var r=e.reason,b=r&&(r instanceof Event||String(r.stack||'').indexOf(kok)>=0);if(b)setTimeout(function(){yaz(NET)},12000)});
 setTimeout(function(){if(y.textContent.indexOf('hazırlanıyor')>0)yaz('İnternet yavaş, labirent hâlâ yükleniyor. Biraz daha bekle.')},25000);
 })()</script>
-<script id="surum">/* telefonda eski sayfa kaldıysa yenisine geçer */fetch('surum.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&+t>1798108326&&document.getElementById('hud').hidden&&performance.now()<15000&&location.search.indexOf('s='+t)<0)location.replace(location.pathname+'?s='+t+location.hash)}).catch(function(){})</script>
-<script type="module" src="oyun.js?v=1798108326"></script></body></html>
+<script id="surum">/* telefonda eski sayfa kaldıysa yenisine geçer */fetch('surum.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&+t>1798108857&&document.getElementById('hud').hidden&&performance.now()<15000&&location.search.indexOf('s='+t)<0)location.replace(location.pathname+'?s='+t+location.hash)}).catch(function(){})</script>
+<script type="module" src="oyun.js?v=1798108857"></script></body></html>
