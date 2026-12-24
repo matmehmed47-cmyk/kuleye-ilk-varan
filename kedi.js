@@ -1,6 +1,6 @@
 // Büşra'nın kedisi: gerçek ölçülü tekir. Beden kedi-ag.js'ten gelir; tüy, bedenin üstüne kat kat çizilen ince tellerle olur.
 // Yürüyüş gerçek kedininki gibi: yavaşken ayaklar sırayla (sol arka, sol ön, sağ arka, sağ ön), hızlanınca çapraz tırıs, koşarken dörtnala. Ayaklar yerde kaymaz (ters kinematik).
-import * as THREE from 'three'; import { AG } from './kedi-ag.js?v=1798146637';
+import * as THREE from 'three'; import { AG } from './kedi-ag.js?v=1798148335';
 const V3 = THREE.Vector3, TAU = Math.PI * 2, KAT = 9, cz = (T, s) => new T(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), ara = (a, b, t) => a + (b - a) * t, kis = (v, a, b) => Math.max(a, Math.min(b, v)), yum = (a, b, v) => { v = kis((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 const TUY = `
 varying vec3 vQ;varying float vKat;varying vec3 vNe;

@@ -1,7 +1,7 @@
 // Yer değiştirme kartı: yarıştan önce kura (herkes kapalı kart seçer, 4-5 kişide 2, 2-3 kişide 1 kişiye çıkar; kimde olduğu gizli),
 // kazananın yolunda yanlış sapakta duran kart (yalnız sahibi görür) ve yer değişirken ayak altında açılan girdap.
 // Kimin kazandığını oda.basla çeker (d.krt); kuradaki seçim yalnız gösteridir. Değişimin kendisi tuzak.js içinde ('yer').
-import * as THREE from 'three'; import { simsekYer } from './simsek.js?v=1798146637';
+import * as THREE from 'three'; import { simsekYer } from './simsek.js?v=1798148335';
 const $ = (k) => document.getElementById(k), yum = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 // kart yüzü: tur 'arka' (kapalı), 'degis' (iki ok), 'bos'
 function kartCiz(tur) {
