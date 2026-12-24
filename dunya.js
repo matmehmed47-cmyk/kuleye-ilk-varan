@@ -1,6 +1,6 @@
 // Labirentin görüntüsü: taranmış yapraktan çit, toprak yol, taş kule ve dış merdiven, topiari saksılar, selviler.
 import * as THREE from 'three';
-import { YARI } from './labirent.js?v=1798111921'; import { birlestir } from './kukla.js?v=1798111921'; import { AY, GUN } from './sis.js?v=1798111921'; import { Ms, misirHazirla, misirDuvar, kabak, ruzgar, samanUv } from './misir.js?v=1798111921';
+import { YARI } from './labirent.js?v=1798112378'; import { birlestir } from './kukla.js?v=1798112378'; import { AY, GUN } from './sis.js?v=1798112378'; import { Ms, misirHazirla, misirDuvar, kabak, ruzgar, samanUv } from './misir.js?v=1798112378';
 export const RENK = [0xd64541, 0x2f6ebe, 0xeca01e, 0x8c4baa, 0x149696], KULE = 17, TEPE = KULE + 0.55;
 const BOY = 2.5, TAU = Math.PI * 2, V3 = THREE.Vector3; let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * rnd();
 export const GUNES = AY;
