@@ -4,7 +4,7 @@
 // Kuleye ilk varanın ayrı hakkı: yarışan her kişiye bir kez ceza (korkut, fener, geri; oyun.js 'verdim'). Ona kalkan işlemez.
 // Yer değiştirme kartı ('yer', kart.js): yiyen durur, kalkanı varsa 2 sn sorulur → 'yerh' ile yerini kartı kullanana yollar → o da durup 'yerk' ile kendi yerini yollar → ikisi girdaba girip birbirinin yerinden çıkar. Tutmazsa kart geri gelir.
 export const KAPALI = 20, FENER = 6, GERI = 20, KALKAN = 1200, YKALKAN = 2000, YAKIN = 8, CEK = 900, CIK = 450;
-import { VUR } from './tokat.js?v=1798148335'; import { VUR as KVUR } from './kalas.js?v=1798148335'; import { VUR as DVUR } from './kedisal.js?v=1798148335'; import { VUR as PVUR } from './karpuz.js?v=1798148335';
+import { VUR } from './tokat.js?v=1798149413'; import { VUR as KVUR } from './kalas.js?v=1798149413'; import { VUR as DVUR } from './kedisal.js?v=1798149413'; import { VUR as PVUR } from './karpuz.js?v=1798149413';
 // ad ekleri: ilgi, belirtme, yönelme
 const EK = { Mehmetnur: ['un', 'u', 'a'], İrem: ['in', 'i', 'e'], Büşra: ['nın', 'yı', 'ya'], Ceren: ['in', 'i', 'e'], Bünyamin: ['in', 'i', 'e'], Biri: ['nin', 'ni', 'ne'] };
 export const ek = (a, i) => EK[a] ? a + '’' + EK[a][i] : a;
