@@ -1,5 +1,5 @@
 // Gündüzün iki numarası: kaçışan tavuklar (birincinin Korkut hakkı) ve sis tuzağına düşen arkadaşın çevresindeki sis bulutu.
-import * as THREE from 'three'; import { birlestir } from './kukla.js?v=1798108857';
+import * as THREE from 'three'; import { birlestir } from './kukla.js?v=1798111921';
 const rr = (a, b) => a + (b - a) * Math.random(), O = new THREE.Object3D(), C = new THREE.Color(), M = new THREE.Matrix4(), W = new THREE.Matrix4(), E = new THREE.Euler(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Bir = new THREE.Vector3(1, 1, 1);
 const yer = (x, y, z, s = [1, 1, 1], d = [0, 0, 0]) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(...d)), new THREE.Vector3(...s));
 export function tavukKur(S) {

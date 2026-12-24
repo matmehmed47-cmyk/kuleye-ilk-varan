@@ -1,5 +1,5 @@
 // Büşra'nın tuzağı: kendi kedisi koşarak gelir, pusar, göğse atlar; 20 metre boyunca patiler, sonra iner, silkelenir, miyavlayıp gider. Kan ve yara yok, yalnız tüy.
-import * as THREE from 'three'; import { kediKur, KEDI_RENK } from './kedi.js?v=1798108857';
+import * as THREE from 'three'; import { kediKur, KEDI_RENK } from './kedi.js?v=1798111921';
 export const VUR = 1.7; const SURE = 2.02, BIT = VUR + SURE, SON = BIT + 3.1, SLOT = 4, NT = 90, BUY = 1.22, V3 = THREE.Vector3;
 const yum = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }, ar = (t, a, b) => yum((t - a) / (b - a)), kar = (a, b, t) => a + (b - a) * t, rr = (a, b) => a + (b - a) * Math.random();
 // duruşlar: pati sırası sol ön, sol arka, sağ ön, sağ arka
