@@ -1,7 +1,7 @@
 // Kırmızı bomba: her yarışta kişi başı iki tane, gece de gündüz de. Doğru yolun dışında durur, basılı tutup atılır.
 // Yere düşünce 1,5 sn tık tık öter; patlayınca YARICAP içinde ve arada çit olmadan duran kukla dağılır, 3 sn sonra aynı yerde doğar.
 // Kararı yiyen telefon verir (kendi yerini en iyi o bilir): 'pvur' ile atana söyler, 'konum' y=8 ile herkese gösterir. Kalkan işlemez, atan da yanabilir.
-import * as THREE from 'three'; import { sinirla, yayY, sure, bombaYer, bombaGeo } from './bomba.js?v=1798276372'; import { simsekYer } from './simsek.js?v=1798276372';
+import * as THREE from 'three'; import { sinirla, yayY, sure, bombaYer, bombaGeo } from './bomba.js?v=1798281646'; import { simsekYer } from './simsek.js?v=1798281646';
 export const YARICAP = 3, FITIL = 1.5, YOKLUK = 3, KORUMA = 3, ENAZ = 6, ENCOK = 28; const DOLUM = 1.1, SLOT = 5, TUT = 9, TIK = [0, 0.4, 0.72, 0.96, 1.14, 1.28, 1.39], KOSE = 44;
 const TAU = Math.PI * 2, $ = (k) => document.getElementById(k), yum = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, simdi = () => performance.now();
 // yeri: kendi kapısının kısa yolunda olmayan (yolu ele vermez), dönüşü kısa bir sapak; şimşek, kart ve sis bombalarından uzak. Birinci kapı için seçilir, öbürlerine döndürülür
