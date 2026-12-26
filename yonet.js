@@ -1,5 +1,5 @@
 // Odayı kuranın yetkileri: durdur, devam, yeniden başlat, odayı kapat, odadan çıkar. Bir de kopan, dönen, çıkan ve yalnız kalana haberler.
-import { donuk, dondur, coz } from './saat.js?v=1798149413';
+import { donuk, dondur, coz } from './saat.js?v=1798273088';
 const $ = (k) => document.getElementById(k), yaz = (e, m) => { if (e.textContent !== m) e.textContent = m; }, gos = (e, v) => { if (e.hidden === v) e.hidden = !v; };
 export function yonetKur(o) {
   const kopuk = new Map(); let el = -1, yalniz = false, uzun = false, emin = null, sonSn = 0, cikIm = '';

@@ -1,6 +1,6 @@
 // Labirentin görüntüsü: taranmış yapraktan çit, toprak yol, taş kule ve dış merdiven, topiari saksılar, selviler.
 import * as THREE from 'three';
-import { YARI } from './labirent.js?v=1798149413'; import { birlestir } from './kukla.js?v=1798149413'; import { AY, GUN } from './sis.js?v=1798149413'; import { Ms, misirHazirla, misirDuvar, kabak, ruzgar, samanUv } from './misir.js?v=1798149413';
+import { YARI } from './labirent.js?v=1798273088'; import { birlestir } from './kukla.js?v=1798273088'; import { AY, GUN } from './sis.js?v=1798273088'; import { Ms, misirHazirla, misirDuvar, kabak, ruzgar, samanUv } from './misir.js?v=1798273088';
 export const RENK = [0xd64541, 0x2f6ebe, 0xeca01e, 0x8c4baa, 0x149696], KULE = 17, TEPE = KULE + 0.55;
 const BOY = 2.5, TAU = Math.PI * 2, V3 = THREE.Vector3; let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * rnd();
 export const GUNES = AY;
@@ -14,17 +14,40 @@ export async function dokular() {
   Mt.dusen = new THREE.MeshStandardMaterial({ map: D.dusen, alphaTest: 0.4, roughness: 0.75, side: THREE.DoubleSide }); Mt.ot = new THREE.MeshLambertMaterial({ map: D.ot, alphaTest: 0.35, side: THREE.DoubleSide, color: 0xffffff, vertexColors: true }); Mt.agac = new THREE.MeshBasicMaterial({ map: D.yesil, alphaTest: 0.4, side: THREE.DoubleSide, color: 0xffffff }); Mt.agac.color.setRGB(0.05, 0.07, 0.085);
   // yaprak güneşte grileşmesin: yüzey parlaması kısılır
   const mat = (s) => { const e = 'vec3 totalSpecular = reflectedLight.directSpecular + reflectedLight.indirectSpecular;'; if (!s.fragmentShader.includes(e)) return; s.fragmentShader = s.fragmentShader.replace(e, 'vec3 totalSpecular = (reflectedLight.directSpecular + reflectedLight.indirectSpecular) * 0.22;'); };
-  Mt.cit.onBeforeCompile = mat;
+  Mt.cit.onBeforeCompile = (s) => { mat(s); gecenIsik(s); };
   Mt.ciplak = new THREE.MeshBasicMaterial({ map: D.ciplak, alphaTest: 0.22, side: THREE.DoubleSide, color: 0x1c222b }); Mt.heykel = st('heykel', { color: 0x9a9f9a, vertexColors: true }); Mt.kabuk = st('kabuk', { color: 0xa09488 });
   Mt.kizil = new THREE.MeshBasicMaterial({ color: 0xff2a10, fog: false }); Mt.alev = new THREE.MeshBasicMaterial({ color: 0xffb050, fog: false });
   const hc = document.createElement('canvas'); hc.width = hc.height = 128; { const x = hc.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); for (const [k, a] of [[0, 1], [0.12, 0.62], [0.3, 0.24], [0.6, 0.06], [1, 0]]) gr.addColorStop(k, `rgba(255,255,255,${a})`); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); } D.hale = new THREE.CanvasTexture(hc);
   const ac = document.createElement('canvas'); ac.width = ac.height = 512; { const x = ac.getContext('2d'); x.strokeStyle = 'rgba(225,232,240,.85)'; let q = 5; const z = () => (q = q * 16807 % 2147483647) / 2147483647, A = Array.from({ length: 8 }, (_, i) => Math.PI / 2 * (i + (i && i < 7 ? z() * 0.5 - 0.25 : 0)) / 7), U = A.map(() => 420 + z() * 90); x.lineWidth = 2.2; A.forEach((a, i) => { x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * U[i], Math.sin(a) * U[i]); x.stroke(); }); x.lineWidth = 1.5; for (let k = 1; k < 17; k++) for (let i = 0; i < 7; i++) { if (z() < 0.1) continue; const r = 14 + k * 25 + z() * 9, r2 = 14 + k * 25 + z() * 9, a = A[i], b = A[i + 1], m = (a + b) / 2, rr2 = (r + r2) / 2 * 0.86; x.beginPath(); x.moveTo(Math.cos(a) * r, Math.sin(a) * r); x.quadraticCurveTo(Math.cos(m) * rr2, Math.sin(m) * rr2, Math.cos(b) * r2, Math.sin(b) * r2); x.stroke(); } }
   D.ag = new THREE.CanvasTexture(ac); D.ag.flipY = false; Mt.ag = new THREE.MeshLambertMaterial({ map: D.ag, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0.75 });
   // iki yüzlü yapraklarda ışık arka yüzde ters dönmesin
-  Mt.mat = mat; Mt.yaprak = (s) => { mat(s); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); }; for (const m of [Mt.dal, Mt.ot, Mt.dusen]) m.onBeforeCompile = Mt.yaprak;
+  Mt.mat = mat; Mt.yaprak = (s) => { mat(s); gecenIsik(s); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); }; for (const m of [Mt.dal, Mt.ot, Mt.dusen]) m.onBeforeCompile = Mt.yaprak;
   // aynı dokunun tekrarı göze batmasın: ikinci ölçekle karıştır, geniş lekeler ekle
-  for (const m of [Mt.yol, Mt.cim]) m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `vec4 q1=texture2D(map,vMapUv),q2=texture2D(map,vMapUv.yx*.43+.31);float lk=texture2D(map,vMapUv*.071).g;diffuseColor*=mix(q1,q2,smoothstep(.35,.62,texture2D(map,vMapUv*.13+.7).g)*.6);diffuseColor.rgb*=.72+lk*.95;`); };
+  for (const m of [Mt.yol, Mt.cim]) m.onBeforeCompile = (s) => { if (m === Mt.yol) islakYol(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `vec4 q1=texture2D(map,vMapUv),q2=texture2D(map,vMapUv.yx*.43+.31);float lk=texture2D(map,vMapUv*.071).g;diffuseColor*=mix(q1,q2,smoothstep(.35,.62,texture2D(map,vMapUv*.13+.7).g)*.6);diffuseColor.rgb*=.72+lk*.95;${m === Mt.yol ? 'diffuseColor.rgb*=1.-.3*uIslak-.42*islakSu;' : ''}`); };
+  Mt.yol.customProgramCacheKey = () => 'yol-islak';
 }
+// Görünüm anahtarları (0 kapalı, 1 açık). islak yalnız gece işler: ayarla() vakte göre uIslak'ı kurar
+export const AYAR = { gecen: { value: 0 }, yaprak: 1, islak: 1 }; const uIslak = { value: 0 }, uGok = { value: null };
+// ışık arkadan gelince yaprak içeriden parlar. Gölge haritası güneşe 16 cm yakından tek kez okunur (kendi gölgesinde kalmasın); çitin üstü inceldiği için biraz daha geçirir
+function gecenIsik(s) { s.uniforms.uGecen = AYAR.gecen; s.fragmentShader = 'uniform float uGecen;\n' + s.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+#if NUM_DIR_LIGHTS > 0
+{ vec3 gL=directionalLights[0].direction,gV=normalize(vViewPosition); float ga=clamp(dot(-normal,gL)*.8+.2,0.,1.),gk=pow(clamp(dot(normalize(gL-normal*.25),-gV),0.,1.),6.),gg=1.;
+#if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+vec3 gc=vDirectionalShadowCoord[0].xyz/vDirectionalShadowCoord[0].w; gg=texture2DCompare(directionalShadowMap[0],gc.xy,gc.z-.0009);
+#endif
+#ifdef USE_FOG
+gg=max(gg,.75*smoothstep(.5,2.5,vSisW.y));
+#endif
+reflectedLight.directDiffuse+=directionalLights[0].color*RECIPROCAL_PI*diffuseColor.rgb*vec3(1.2,1.35,.42)*(smoothstep(.004,.07,dot(diffuseColor.rgb,vec3(.3,.6,.1)))*ga*(.5+.8*gk)*gg*uGecen); }
+#endif`); }
+// gece yağmur sonrası yol: birikinti gürültüyle dağılır, göğü yansıtır, fener ve ay üstünde parlar
+function islakYol(s) { s.uniforms.uIslak = uIslak; s.uniforms.uGok = uGok; s.fragmentShader = 'uniform float uIslak; uniform samplerCube uGok;\n' + s.fragmentShader
+  .replace('#include <map_fragment>', `float islakSu=0.; if(uIslak>0.){ vec2 iw=vSisW.xz; float ig=sN(iw*.55+3.7)*.62+sN(iw*1.7+11.)*.28+sN(iw*6.3)*.1; islakSu=smoothstep(.5,.59,ig)*uIslak; }
+#include <map_fragment>`)
+  .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.74,uIslak),.3,islakSu);')
+  .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(mix(normal,nonPerturbedNormal,uIslak*.35+.63*smoothstep(0.,.3,islakSu)));')
+  .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+if(islakSu>0.){ reflectedLight.directSpecular*=1.-.88*smoothstep(0.,.2,islakSu); vec3 iv=normalize(vSisW-cameraPosition),ir=reflect(iv,vec3(0.,1.,0.)); float ic=1.-max(0.,-iv.y); reflectedLight.indirectSpecular+=textureCube(uGok,ir).rgb*(islakSu*(.16+.84*ic*ic*ic*ic*ic)*smoothstep(.08,.4,ir.y)*4.5)+vec3(.34,.42,.6)*(pow(max(0.,dot(ir,vec3(${AY.toArray().map(v => v.toFixed(4))}))),14.)*.34*islakSu)+vec3(1.,.86,.66)*(smoothstep(.02,.5,dot(reflectedLight.directDiffuse,vec3(.4)))*.10*islakSu); }`); }
 export function isikYap(S, R) {
   const hem = new THREE.HemisphereLight(0x5d7fb8, 0x1c2016, 0.95); S.add(hem);
   const gun = new THREE.DirectionalLight(0x9fbcff, 1.55); gun.position.copy(AY).multiplyScalar(90); gun.castShadow = true; gun.shadow.mapSize.set(2048, 2048); Object.assign(gun.shadow.camera, { left: -46, right: 46, top: 40, bottom: -40, near: 10, far: 190 }); gun.shadow.bias = -0.0005; gun.shadow.normalBias = 0.05; S.add(gun);
@@ -50,7 +73,7 @@ export function isikYap(S, R) {
     vec3 q=vec3(e.x,e.y*2.1,e.z)*3.1;q+=.35*(vec3(fb(q*1.3),fb(q*1.3+9.),fb(q*1.3+17.))-.5);float w=fb(q),c=smoothstep(.52,.68,w)*smoothstep(.0,.16,y),g=fb(q+G*.22);a=mix(a,mix(vec3(1.,.985,.96),vec3(.60,.67,.77),smoothstep(-.02,.13,g-.50)*.8),c*.92);
     a+=vec3(1.,.9,.72)*(pow(s,7.)*.12+pow(s,120.)*.6+smoothstep(.9994,.9997,s)*3.);gl_FragColor=vec4(a,1.);}`; return q; };
   // v: 0 gece, 1 gündüz
-  const ayarla = (v) => { if (v && !gunduz) gunduz = pisir(gunM()); m2.uniforms.t.value = v ? gunduz : gece; m2.uniforms.k.value = 0; hem.color.set(v ? 0xbcd6f5 : 0x5d7fb8); hem.groundColor.set(v ? 0xa39a72 : 0x1c2016); hem.intensity = v ? 3.6 : 0.95; gun.color.set(v ? 0xffecc8 : 0x9fbcff); gun.intensity = v ? 3.9 : 1.55; gun.position.copy(v ? GUN : AY).multiplyScalar(90); if (S.fog) S.fog.color.set(v ? 0xc3d3df : 0x1b2942); };
+  const ayarla = (v) => { if (v && !gunduz) gunduz = pisir(gunM()); m2.uniforms.t.value = v ? gunduz : gece; uGok.value = gece; uIslak.value = v ? 0 : AYAR.islak; AYAR.gecen.value = AYAR.yaprak * (v ? 2.6 : .8); m2.uniforms.k.value = 0; hem.color.set(v ? 0xbcd6f5 : 0x5d7fb8); hem.groundColor.set(v ? 0xa39a72 : 0x1c2016); hem.intensity = v ? 3.6 : 0.95; gun.color.set(v ? 0xffecc8 : 0x9fbcff); gun.intensity = v ? 3.9 : 1.55; gun.position.copy(v ? GUN : AY).multiplyScalar(90); if (S.fog) S.fog.color.set(v ? 0xc3d3df : 0x1b2942); };
   return { gok: g, gun, ayarla, perde: (k, renk) => { m2.uniforms.k.value = k; m2.uniforms.r.value.copy(renk); } }; }
 export const hale = (renk, boy, op) => { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: D.hale, color: renk, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); p.scale.setScalar(boy); return p; };
 // sekiz çiçek: papatya, gül, sarı papatya, mor, gelincik, pembe, turuncu, mavi
